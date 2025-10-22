@@ -1,0 +1,89 @@
+{
+  "name": "AgriTrust — Coopérative Connectée",
+  "short_name": "AgriTrust",
+  "description": "Application mobile des coopératives agricoles : récoltes, paiements, badges et suivi même hors ligne.",
+  "start_url": "index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7FDF8",
+  "theme_color": "#4CAF50",
+  "categories": ["productivity", "finance", "business"],
+  "lang": "fr",
+  "dir": "ltr",
+
+  "icons": [
+    {
+      "src": "/assets/icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+
+  "shortcuts": [
+    {
+      "name": "Nouvelle Récolte",
+      "short_name": "Récolte",
+      "url": "/harvest.html",
+      "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Profil & Badges",
+      "short_name": "Profil",
+      "url": "/profile.html",
+      "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Paramètres",
+      "short_name": "Réglages",
+      "url": "/settings.html",
+      "icons": [{ "src": "/assets/icons/icon-96.png", "sizes": "96x96" }]
+    }
+  ],
+
+  "screenshots": [
+    {
+      "src": "/assets/screens/screen1.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "label": "Accueil — Tableau de bord coop"
+    },
+    {
+      "src": "/assets/screens/screen2.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "label": "Profil et Badges"
+    }
+  ],
+
+  "prefer_related_applications": false,
+  "related_applications": []
+}

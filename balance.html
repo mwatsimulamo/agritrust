@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>AgriTrust — Mon Solde</title>
+
+  <!-- Poppins + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-mark"><i class="fas fa-wallet"></i></div>
+        <div class="logo-text">
+          <h1>AgriTrust</h1>
+          <p class="subtitle">Mon Solde Coop</p>
+        </div>
+      </div>
+      <a href="dashboard.html" class="icon-btn" aria-label="Accueil"><i class="fas fa-home"></i></a>
+    </header>
+
+    <main class="container">
+
+      <section class="card balance-card">
+        <h2 class="card-title">Ma part sociale</h2>
+        <div class="balance-box">
+          <div class="balance-amount" id="my-share">-- CFA</div>
+          <p class="balance-sub">Caisse totale coop : <span id="coop-total">-- CFA</span></p>
+        </div>
+        <canvas id="balance-chart" height="120"></canvas>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Historique des transactions</h2>
+        <div id="tx-list" class="tx-list"></div>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Librairies -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Modules internes -->
+  <script src="js/dataMock.js"></script>
+  <script src="js/blockchain.js"></script>
+  <script src="js/balance.js"></script>
+
+  <!-- PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(console.warn);
+    }
+  </script>
+</body>
+</html>

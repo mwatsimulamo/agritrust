@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>AgriTrust — Enregistrer Récolte</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Web3.js -->
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+ <div id="app">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-mark"><i class="fas fa-seedling"></i></div>
+        <div class="logo-text">
+          <h1>AgriTrust</h1>
+          <p class="subtitle">Enregistrer une récolte</p>
+        </div>
+      </div>
+      <a href="dashboard.html" class="icon-btn" aria-label="Retour"><i class="fas fa-chevron-left"></i></a>
+    </header>
+
+    <main class="container">
+
+      <!-- 1. Choix du produit -->
+      <section class="card">
+        <h2 class="card-title">1. Choix du produit</h2>
+        <label class="form-label" for="product-select">Produit</label>
+        <div class="select-wrapper">
+          <select id="product-select">
+            <option value="">-- Choisir un produit --</option>
+            <option value="mais">Maïs</option>
+            <option value="ble">Blé</option>
+            <option value="haricot">Haricot</option>
+            <option value="sorgho">Sorgho</option>
+            <option value="soja">Soja</option>
+            <option value="pomme_de_terre">Pomme de terre</option>
+            <option value="banane">Banane</option>
+            <option value="tomate">Tomate</option>
+            <option value="piment">Piment</option>
+            <option value="arachide">Arachide</option>
+            <option value="aubergine">Aubergine</option>
+            <option value="other">Autre...</option>
+          </select>
+        </div>
+
+        <div id="product-other-group" class="form-group hidden">
+          <label class="form-label" for="product-other">Précisez le produit</label>
+          <input id="product-other" type="text" placeholder="Entrez le nom du produit" />
+        </div>
+      </section>
+
+      <!-- 2. Quantité & unité -->
+      <section class="card">
+        <h2 class="card-title">2. Quantité & unité</h2>
+        <div class="two-col-row">
+          <div class="col">
+            <label class="form-label" for="quantity">Quantité</label>
+            <input id="quantity" type="number" inputmode="numeric" min="0" step="0.01" placeholder="0" />
+          </div>
+          <div class="col">
+            <label class="form-label" for="unit-select">Unité</label>
+            <div class="select-wrapper">
+              <select id="unit-select">
+                <option value="">-- Choisir unité --</option>
+                <option value="kg">kg</option>
+                <option value="litre">litre</option>
+                <option value="other">Autre...</option>
+              </select>
+            </div>
+            <div id="unit-other-group" class="form-group hidden">
+              <input id="unit-other" type="text" placeholder="Saisir unité personnalisée (ex: sacs, tas)" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 2b. Prix du produit -->
+    <section class="card">
+        <h2 class="card-title">2b. Prix du produit (en CELO)</h2>
+          <div class="form-group">
+          <label class="form-label" for="price-input">Prix unitaire</label>
+          <input id="price-input" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+          <small class="hint">Le prix est nécessaire pour vendre le produit sur le marché.</small>
+      </div>
+    </section>
+
+
+      <!-- 3. Photo -->
+      <section class="card">
+        <h2 class="card-title">3. Photo (obligatoire)</h2>
+        <div class="photo-area">
+          <!-- Zone de sélection -->
+          <label class="file-box file-box-primary" id="photo-box">
+            <input type="file" id="photo-input" accept="image/*" capture="environment" required>
+            <div class="file-placeholder">
+              <div class="camera-icon"><i class="fas fa-camera"></i></div>
+              <div class="file-text">
+                <strong>Prendre / Choisir une photo</strong>
+                <div class="muted">Photo obligatoire — montrez la récolte</div>
+              </div>
+            </div>
+          </label>
+
+          <!-- Prévisualisation -->
+          <div id="photo-preview" class="photo-preview hidden" aria-live="polite"></div>
+
+          <!-- Actions photo -->
+          <div class="photo-actions">
+            <button id="retake-btn" class="secondary-btn hidden"><i class="fas fa-redo"></i> Reprendre</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PIN & confirmation -->
+      <section class="card">
+        <h2 class="card-title">4. Confirmation (PIN)</h2>
+        <div class="pin-row">
+          <label class="form-label" for="pin">Saisissez votre code PIN (4 chiffres)</label>
+          <input id="pin" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="••••" type="password" />
+        </div>
+
+        <div style="margin-top:14px">
+          <button id="confirm-btn" class="primary-btn large-btn" disabled>
+            <i class="fas fa-check-circle"></i> Confirmer & Enregistrer
+          </button>
+        </div>
+
+        <div class="hint" style="margin-top:10px">
+          La blockchain enregistre la preuve en arrière-plan. Le PIN signe localement la demande.
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Modal confirmation -->
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="modal-body">
+          <div class="modal-icon"><i class="fas fa-check"></i></div>
+          <h3 id="modal-title">Récolte enregistrée</h3>
+          <p id="modal-msg">ID transaction : <strong id="tx-id">--</strong></p>
+        </div>
+        <div class="modal-actions">
+          <button id="modal-ok" class="primary-btn">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <!-- Scripts -->
+  <script src="js/blockchain.js"></script>
+  <script src="js/harvest.js"></script>
+  <script src="js/dataMock.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(err => {
+        console.warn('Service Worker registration failed:', err);
+      });
+    }
+  </script>
+</body>
+</html>

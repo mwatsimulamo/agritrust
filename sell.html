@@ -1,0 +1,147 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>AgriTrust — Vendre / Encaisser</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#4CAF50">
+  <style>
+    /* additions stylistiques locales — si vous avez déjà style.css, intégrez-les */
+    .balance-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+    .balance-value { font-weight:700; font-size:1.1rem; }
+    .harvest-list { display:flex; flex-direction:column; gap:12px; margin-top:12px; }
+    .harvest-card { display:flex; gap:12px; padding:12px; border-radius:8px; border:1px solid #eee; align-items:center; }
+    .harvest-card img { width:86px; height:64px; object-fit:cover; border-radius:6px; }
+    .harvest-meta { flex:1; }
+    .harvest-actions { display:flex; gap:8px; align-items:center; }
+    .small { font-size:0.9rem; color:#ffff; }
+    .btn-ghost { background:transparent; border:1px solid #ccc; padding:6px 10px; border-radius:6px; cursor:pointer;}
+    .btn-danger { background:#e74c3c; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; }
+    .inline-input { width:100px; padding:6px; }
+    .modal { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); z-index:1000; }
+    .modal-card { background:white; padding:18px; border-radius:8px; width:90%; max-width:520px; }
+  .deux-boutons {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+/* Bouton principal (Retirer) */
+.btn-retrait {
+  background-color: #4CAF50;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.1s ease;
+  box-shadow: 0 2px 6px rgba(76, 175, 80, 0.2);
+}
+
+.btn-retrait:hover {
+  background-color: #43a047;
+  transform: translateY(-1px);
+}
+
+.btn-retrait:active {
+  background-color: #388e3c;
+  transform: scale(0.98);
+}
+
+/* Bouton secondaire (Rafraîchir) */
+.btn-ghoste {
+  background-color: transparent;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-ghoste:hover {
+  background-color: #f4f4f4;
+  border-color: #bbb;
+}
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-mark"><i class="fas fa-hand-holding-usd"></i></div>
+        <div class="logo-text">
+          <h1>AgriTrust</h1>
+          <p class="subtitle">Vendre / Encaisser</p>
+        </div>
+      </div>
+      <a href="dashboard.html" class="icon-btn" aria-label="Accueil"><i class="fas fa-home"></i></a>
+    </header>
+
+    <main class="container">
+      <section class="card sell-card">
+        <h2 class="card-title">Mon espace vendeur</h2>
+
+        <div class="balance-row">
+          <div>
+            <div class="small">Solde disponible (pull payments)</div>
+            <div class="balance-value" id="balanceValue">—</div>
+          </div>
+          <div class="deux-boutons">
+            <button id="withdrawBtn" class="btn-retrait">Retirer</button>
+            <button id="refreshBtn" class="btn-ghoste">Rafraîchir</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="small">Récoltes publiées par vous</div>
+          <div id="harvests" class="harvest-list">
+            <!-- Rempli par JS -->
+          </div>
+          <div id="noHarvests" class="small" style="display:none; margin-top:8px">Aucune récolte trouvée. Publiez depuis "Enregistrer Récolte".</div>
+        </div>
+      </section>
+
+        </main>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <!-- Modals (update/remove) -->
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog">
+      <h3 id="modalTitle">Modifier récolte</h3>
+      <div id="modalBody">
+        <label>Quantité disponible</label>
+        <input id="modalQty" type="number" min="1" class="inline-input"><br><br>
+        <label>Prix (en wei)</label>
+        <input id="modalPrice" type="text" class="inline-input"><br><br>
+        <button id="modalSave" class="btn-primary">Enregistrer</button>
+        <button id="modalCancel" class="btn-ghost">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/blockchain.js"></script>
+  <script src="js/sell2.js"></script>
+  
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(console.warn);
+    }
+  </script>
+</body>
+</html>

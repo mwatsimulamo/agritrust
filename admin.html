@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>AgriTrust — Dashboard Admin</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+  <div id="app" class="admin-app">
+
+    <!-- HEADER -->
+    <header class="header admin-header">
+      <button id="menu-btn" class="icon-btn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+      <h1>Tableau de bord</h1>
+      <a href="dashboard.html" class="icon-btn" aria-label="Accueil"><i class="fas fa-home"></i></a>
+    </header>
+
+    <!-- NAVIGATION SECONDAIRE -->
+    <nav id="side-menu" class="side-menu hidden">
+      <ul>
+        <li class="active" data-section="harvests"><i class="fas fa-leaf"></i> Récoltes</li>
+        <li data-section="payments"><i class="fas fa-wallet"></i> Paiements</li>
+        <li data-section="users"><i class="fas fa-users"></i> Utilisateurs</li>
+      </ul>
+    </nav>
+
+    <!-- ALERTES -->
+    <section id="alerts" class="alert-section">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span>Alerte : 2 récoltes nécessitent validation urgente</span>
+    </section>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="container admin-container">
+
+      <section id="harvests" class="card data-section active">
+        <h2><i class="fas fa-seedling"></i> Récoltes à valider</h2>
+        <div class="table-wrapper">
+          <table class="data-table" id="harvests-table">
+            <thead>
+              <tr>
+                <th>Producteur</th>
+                <th>Produit</th>
+                <th>Quantité (kg)</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="payments" class="card data-section hidden">
+        <h2><i class="fas fa-wallet"></i> Historique Paiements</h2>
+        <div class="table-wrapper">
+          <table class="data-table" id="payments-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Producteur</th>
+                <th>Montant</th>
+                <th>Mode</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="users" class="card data-section hidden">
+        <h2><i class="fas fa-users"></i> Liste des Membres</h2>
+        <ul class="user-list" id="user-list"></ul>
+      </section>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+  </div>
+
+  <script src="js/admin.js"></script>
+
+  <!-- PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(console.warn);
+    }
+  </script>
+</body>
+</html>

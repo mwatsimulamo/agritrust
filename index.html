@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriTrust — Connexion</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+  <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+<div class="login-container">
+  <h1><i class="fas fa-leaf"></i> AgriTrust</h1>
+  <p class="subtitle">Inscription membre</p>
+
+  <form id="login-form" class="login-form">
+
+    <!-- Photo -->
+    <div class="form-group profile-upload">
+      <label><i class="fas fa-camera"></i> Photo de profil (optionnelle)</label>
+      <div class="photo-preview" id="photo-preview">
+        <i class="fas fa-user-circle"></i>
+      </div>
+      <input type="file" id="photo" accept="image/*">
+    </div>
+
+    <!-- Nom complet -->
+    <div class="form-group">
+      <label><i class="fas fa-user"></i> Nom complet</label>
+      <input type="text" id="fullname" required placeholder="Ex: Amina N.">
+    </div>
+
+    <!-- Sexe -->
+    <div class="form-group">
+      <label><i class="fas fa-venus-mars"></i> Sexe</label>
+      <select id="gender" required>
+        <option value="">Choisir...</option>
+        <option value="femme">Femme</option>
+        <option value="homme">Homme</option>
+      </select>
+    </div>
+
+    <!-- Localisation -->
+    <div class="form-group">
+      <label><i class="fas fa-map-marker-alt"></i> Localisation</label>
+      <input type="text" id="location" placeholder="Ex: Goma, RDC">
+    </div>
+
+    <!-- Réseau Mobile -->
+    <div class="form-group">
+      <label><i class="fas fa-sim-card"></i> Réseau mobile</label>
+      <div class="select-wrapper">
+        <select id="network" required>
+          <option value="">Sélectionner un réseau...</option>
+          <option value="Airtel" data-logo="assets/logos/airtel.png">Airtel</option>
+          <option value="Orange" data-logo="assets/logos/orange.png">Orange</option>
+          <option value="M-Pesa" data-logo="assets/logos/mpesa.png">M-Pesa</option>
+          <option value="Africell" data-logo="assets/logos/africell.png">Africell</option>
+        </select>
+        <img id="network-logo" class="network-logo" src="" alt="">
+      </div>
+    </div>
+
+    <!-- Numéro mobile money -->
+    <div class="form-group phone-group">
+      <label><i class="fas fa-mobile-alt"></i> Numéro Mobile Money (facultatif)</label>
+      <div class="phone-input">
+        <span class="prefix">+243</span>
+        <input type="tel" id="mobile-number" maxlength="9" pattern="[0-9]{9}" placeholder="XXXXXXX">
+      </div>
+      <small id="network-hint" class="network-hint"></small>
+    </div>
+
+    <!-- Wallet Celo -->
+    <div class="form-group">
+      <label><i class="fas fa-wallet"></i> Connecter votre Wallet Celo *</label>
+    </div>
+
+    <div class="form-group">
+      <button type="button" id="connect-wallet" class="btn-secondary">
+        <i class="fas fa-plug"></i> Connecter Wallet
+      </button>
+    </div>
+
+    <div class="form-group">
+      <input type="text" id="wallet" readonly placeholder="0x..." required>
+    </div>
+
+    <!-- Bouton de soumission -->
+    <button type="submit" class="btn-primary">
+      <i class="fas fa-sign-in-alt"></i> Commencer
+    </button>
+  </form>
+</div>
+
+<script  src="js/blockchain.js"></script>
+<script  src="js/login.js"> </script>
+
+
+
+</body>
+</html>

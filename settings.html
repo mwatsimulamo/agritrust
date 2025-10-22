@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>AgriTrust — Paramètres</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-mark"><i class="fas fa-gear"></i></div>
+        <div class="logo-text">
+          <h1>Paramètres</h1>
+          <p class="subtitle">Préférences & Support</p>
+        </div>
+      </div>
+      <a href="profile.html" class="icon-btn" aria-label="Profil"><i class="fas fa-user-circle"></i></a>
+    </header>
+
+    <main class="container">
+
+      <!-- Paramètres -->
+      <section class="card settings-card">
+        <h2 class="card-title">Préférences</h2>
+        <ul class="settings-list">
+          <li class="setting-item">
+            <i class="fas fa-globe"></i>
+            <span>Langue</span>
+            <select id="lang-select" class="select-input">
+              <option value="fr">Français</option>
+              <option value="sw">Swahili</option>
+            </select>
+          </li>
+          <li class="setting-item">
+            <i class="fas fa-bell"></i>
+            <span>Notifications</span>
+            <label class="switch">
+              <input type="checkbox" id="notif-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </li>
+          <li class="setting-item">
+            <i class="fas fa-wifi-slash"></i>
+            <span>Mode offline</span>
+            <label class="switch">
+              <input type="checkbox" id="offline-toggle">
+              <span class="slider"></span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Support -->
+      <section class="card support-card">
+        <h2 class="card-title"><i class="fas fa-headset"></i> Support Coop</h2>
+        <p>Besoin d’aide ? Notre équipe est disponible pour répondre à vos questions.</p>
+        <button id="contact-btn" class="btn-primary">
+          <i class="fas fa-paper-plane"></i> Contacter
+        </button>
+      </section>
+
+      <!-- Lien Politique -->
+      <section class="card policy-card">
+        <a href="privacy.html" class="policy-link">
+          <i class="fas fa-file-alt"></i> Politique de confidentialité
+        </a>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const langSelect = document.getElementById("lang-select");
+    const notifToggle = document.getElementById("notif-toggle");
+    const offlineToggle = document.getElementById("offline-toggle");
+    const contactBtn = document.getElementById("contact-btn");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg, t = 2000) {
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), t);
+    }
+
+    // Langue
+    langSelect.addEventListener("change", () => {
+      showToast("Langue changée : " + langSelect.value.toUpperCase());
+    });
+
+    // Notifications
+    notifToggle.addEventListener("change", () => {
+      showToast(notifToggle.checked ? "Notifications activées" : "Notifications désactivées");
+    });
+
+    // Mode offline
+    offlineToggle.addEventListener("change", () => {
+      showToast(offlineToggle.checked ? "Mode hors ligne activé" : "Mode hors ligne désactivé");
+    });
+
+    // Support
+    contactBtn.addEventListener("click", () => {
+      showToast("Redirection vers le support...");
+      setTimeout(() => window.location.href = "mailto:support@agritrust.coop", 1500);
+    });
+  });
+  </script>
+
+  <!-- PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(console.warn);
+    }
+  </script>
+</body>
+</html>
